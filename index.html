@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Tugas Latihan PBO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="UI/home.html" onclick="document.querySelector('[name=runtime-sandbox]').src='UI/home.html'; return false;" style="text-decoration: none; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%;">
+            <div class="brand" style="display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-terminal"></i>
+                <span>PBO Academic Portal</span>
+            </div>
+            <div class="course-info">
+                <span class="badge">Pendidikan Informatika</span>
+            </div>
+        </a>
+    </header>
+
+    <div class="portal-wrapper">
+        <aside class="portal-sidebar">
+            <div class="metadata-card">
+                <h4><i class="fas fa-university"></i> Informasi Akademik</h4>
+                <div class="meta-item">
+                    <span class="meta-label">Mata Kuliah:</span>
+                    <span class="meta-value">Pemrograman Berorientasi Objek</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Dosen Pengampu:</span>
+                    <span class="meta-value">Aditya Prihantara, M.Kom.</span>
+                </div>
+                <div class="meta-item header-separator"></div>
+                <div class="meta-item">
+                    <span class="meta-label">Mahasiswa:</span>
+                    <span class="meta-value">Nur Falah Ramadan</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">NIM:</span>
+                    <span class="meta-value">2483207058</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Prodi:</span>
+                    <span class="meta-value">Pendidikan Informatika</span>
+                </div>
+            </div>
+
+            <nav class="task-navigation">
+                <h3>Daftar Tugas Latihan</h3>
+                <ul class="nav-list">
+                    <li>
+                        <a href="Session/P1/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-cube nav-icon"></i> <span>Pertemuan 1: Class & Object</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Session/P2/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-user-shield nav-icon"></i> <span>Pertemuan 2: Enkapsulasi</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Session/P3/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-hourglass-start nav-icon"></i> <span>Pertemuan 3: Constructor & Destructor</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Session/P4/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-sitemap nav-icon"></i> <span>Pertemuan 4: Pewarisan (Inheritance)</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Session/P5/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-vial nav-icon"></i> <span>Pertemuan 5: Polimorfisme</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Session/P6/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-project-diagram nav-icon"></i> <span>Pertemuan 6: Abstraksi (Abstraction)</span>
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="Session/P7/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-code-branch nav-icon"></i> <span>Pertemuan 7: Keyword This dan Parent</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Session/P8/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-database nav-icon"></i> <span>Pertemuan 8: CRUD</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Session/P9/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-bolt nav-icon"></i> <span>Pertemuan 9: Static Properties & Methods</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Session/P10/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-link nav-icon"></i> <span>Pertemuan 10: Final & Method Chaining</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Session/P11/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-boxes nav-icon"></i> <span>Pertemuan 11: Namespaces & Autoloading</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Session/P12/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-exclamation-triangle nav-icon"></i> <span>Pertemuan 12: Exception Handling</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Session/P13/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-tools nav-icon"></i> <span>Pertemuan 13: Refactoring</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Session/P14/index.php" target="runtime-sandbox" class="nav-link text-truncate" onclick="setActiveLink(this)">
+                            <i class="fas fa-layer-group nav-icon"></i> <span>Pertemuan 14: Implementasi MVC</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="portal-content">
+            <div class="iframe-container">
+                <iframe name="runtime-sandbox" src="UI/home.html" title="PBO Application Runtime Environment" allowfullscreen></iframe>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function setActiveLink(element) {
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>

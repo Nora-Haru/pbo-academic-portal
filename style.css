@@ -1,0 +1,617 @@
+/* File: style.css */
+/* Modern architectural layout stylesheet utilizing a rigid layout split design. */
+/* Implements encapsulation rules preventing style bleeding from components. */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-primary: #f8fafc;
+    --sidebar-bg: #ffffff;
+    --header-bg: #0f172a;
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --accent-blue: #2563eb;
+    --border-color: #e2e8f0;
+    --disabled-color: #94a3b8;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Header UI Elements */
+.main-header {
+    background-color: var(--header-bg);
+    color: #ffffff;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+}
+
+.main-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+}
+
+.main-header .brand i {
+    color: #38bdf8;
+}
+
+.badge {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+/* Master Grid Structure Layout */
+.portal-wrapper {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 60px);
+    overflow: hidden;
+}
+
+/* Navigation & Descriptor Sidebar */
+.portal-sidebar {
+    width: 360px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.metadata-card {
+    background-color: #f1f5f9;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.metadata-card h4 {
+    font-size: 0.95rem;
+    color: var(--header-bg);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.meta-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    margin-bottom: 8px;
+}
+
+.header-separator {
+    border-top: 1px dashed var(--disabled-color);
+    margin: 12px 0;
+    height: 0;
+}
+
+.meta-label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.meta-value {
+    color: var(--header-bg);
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Navigation Elements */
+.task-navigation {
+    padding: 0 20px 20px 20px;
+    flex: 1;
+}
+
+.task-navigation h3 {
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--bg-primary);
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link:hover {
+    background-color: #f1f5f9;
+    color: var(--accent-blue);
+}
+
+.nav-link.active {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-weight: 600;
+}
+
+.nav-icon {
+    font-size: 1.05rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* Closed Pipeline / Disabled List Styles */
+.nav-item-disabled {
+    cursor: not-allowed;
+}
+
+.nav-link-disabled {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--disabled-color);
+    font-size: 0.92rem;
+    opacity: 0.6;
+    background-color: #fafafa;
+    border-radius: 8px;
+    border: 1px dashed var(--border-color);
+}
+
+.nav-icon-lock {
+    width: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* Main Display Sandbox Environment */
+.portal-content {
+    flex: 1;
+    background-color: var(--bg-primary);
+    padding: 20px;
+    height: 100%;
+}
+
+.iframe-container {
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: #ffffff;
+}
+
+.text-truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- MODUL IFRAME STYLES (Diakses oleh file di dalam Session/) --- */
+
+body.iframe-body {
+    background-color: #ffffff;
+    padding: 24px;
+    display: block;
+    height: auto;
+    overflow-y: auto;
+}
+
+.module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.action-panel {
+    background-color: var(--bg-primary);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 24px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    align-items: end;
+}
+
+.form-group {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    color: #334155;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #64748b;
+    box-shadow: 0 0 0 2px rgba(100, 116, 139, 0.1);
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-action {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* Kalibrasi Tombol Utama: Menggunakan Slate-Blue Muted */
+.btn-submit {
+    background-color: #475569;
+    color: #ffffff;
+}
+
+.btn-submit:hover {
+    background-color: #334155;
+}
+
+/* --- REVISI KALIBRASI WARNA IFRAME STYLES (PBO/style.css) --- */
+/* Mengadopsi variabel warna asli untuk keselarasan visual penuh dengan shell portal */
+
+body.iframe-body {
+    background-color: var(--bg-primary); /* Menyamakan background dengan area portal kanan */
+    padding: 24px;
+    display: block;
+    height: auto;
+    overflow-y: auto;
+}
+
+.module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.action-panel {
+    background-color: #ffffff; /* Mengubah panel form menjadi putih bersih agar kontras dengan body */
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    align-items: end;
+}
+
+.form-group {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-action {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-action:active {
+    transform: scale(0.98);
+}
+
+/* Tombol Execute: Menyelaraskan dengan Accent Blue Portal Utama */
+.btn-submit {
+    background-color: var(--accent-blue);
+    color: #ffffff;
+}
+
+.btn-submit:hover {
+    background-color: #1d4ed8;
+}
+
+/* Tombol Flush: Menggunakan Skema Dark Slate Muted */
+.btn-reset {
+    background-color: #475569;
+    color: #ffffff;
+}
+
+.btn-reset:hover {
+    background-color: #334155;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* Restorasi Komponen Kartu Data */
+.data-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--accent-blue);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.data-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.data-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border-color);
+    color: var(--header-bg);
+}
+
+.data-card-content {
+    flex: 1;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.data-card-content .meta-item {
+    margin-bottom: 0;
+}
+
+.data-card-actions {
+    text-align: right;
+}
+
+/* Tombol Destroy: Skema Desaturated Muted Red */
+.btn-delete-sm {
+    background-color: #fff5f5;
+    color: #e11d48;
+    padding: 6px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    border: 1px solid #fee2e2;
+    display: inline-block;
+}
+
+.btn-delete-sm:hover {
+    background-color: #ffe4e6;
+    color: #be123c;
+    border-color: #fca5a5;
+}
+
+/* --- MODUL 2: ANALYSIS PANEL & SYNTAX HIGHLIGHTER --- */
+.analysis-panel {
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+.analysis-header {
+    background-color: var(--bg-primary);
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+    color: var(--header-bg);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.analysis-body {
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+    .analysis-body {
+        flex-direction: row;
+    }
+}
+
+.code-container {
+    flex: 1;
+    padding: 20px;
+    background-color: #1e293b; /* Dark slate background */
+    color: #e2e8f0;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    border-right: 1px solid var(--border-color);
+}
+
+/* Trik CSS: Menimpa warna bawaan highlight_string() PHP menjadi tema VS Code */
+.code-container code { color: #e2e8f0 !important; }
+.code-container span[style*="#000000"] { color: #e2e8f0 !important; } /* Tanda kurung & Simbol -> Light Gray */
+.code-container span[style*="#0000BB"] { color: #61afef !important; } /* Variabel ($) & Tag PHP -> Light Blue */
+.code-container span[style*="#007700"] { color: #c678dd !important; font-weight: bold; } /* Keyword (class, public) -> Purple */
+.code-container span[style*="#DD0000"] { color: #98c379 !important; } /* String ("teks") -> Soft Green */
+.code-container span[style*="#FF8000"] { color: #94a3b8 !important; font-style: italic; } /* Komentar (//) -> Muted Slate */
+
+.explanation-container {
+    flex: 1;
+    padding: 20px;
+    background-color: #ffffff;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+.explanation-container h4 {
+    color: var(--header-bg);
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    border-bottom: 2px solid var(--accent-blue);
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.explanation-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.explanation-list li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 10px;
+}
+
+.explanation-list li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--accent-blue);
+    font-weight: bold;
+}
+
+.section-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 32px 0 24px;
+}
+
+.section-divider::before,
+.section-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.section-divider::before { margin-right: 16px; }
+.section-divider::after { margin-left: 16px; }
